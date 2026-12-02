@@ -33,6 +33,12 @@ def health_check():
 # Registriere alle Router (API-Endpunkte)
 app.include_router(auth.router)
 
+# TODO: Fuer den KI-Support einen eigenen Router (z. B. api/routers/support.py)
+# registrieren. Dieser sollte die Chat-Anfrage validieren und einen Service
+# aufrufen; Zugangsdaten des KI-Anbieters gehoeren nur ins Backend (.env), nie
+# ins Next.js-Frontend. Bei Unsicherheit sollte der Endpunkt auf den bestehenden
+# menschlichen Support verweisen.
+
 
 
 
