@@ -54,4 +54,22 @@ def login_for_access_token(
 def get_me(current_user: dict = Depends(get_current_user)):
     return current_user
 
+# Löscht den aktuellen benutzer
+@router.delete("/delete", response_model=UserResponse)
+def delete_user(current_user: dict = Depends(get_current_user)
+
+): 
+
+    # auth_service module datenbank abfrage ,db nicht gefixt
+    try:
+     user = auth_service.delete_user(db,current_user["id"])
+    except auth_service.UserNotFoundError:
+        raise HTTPException(
+            status_code=status.HTTP_404_NoT_Found,
+            detail="User Not found",
+        )   
+    
+
+    return {"username": user.name, "id": user.id}
+
 

@@ -12,8 +12,10 @@ from ..repositories import user_repository
 class UserAlreadyExistsError(Exception):
     pass
 
-
 class InvalidCredentialsError(Exception):
+    pass
+
+class UserNotFoundError(Exception):
     pass
 
   ##wenn user registriert wird, wird überprüft ob der name schon existert hat
@@ -48,3 +50,11 @@ def login(db: Session, username: str, password: str) -> str:
         user_id=user.id,
         expires_delta=timedelta(minutes=30),
     )
+
+
+
+def delete_user(db: Session, user_id: int) -> User:
+    user = user_repository.get_by_username(db,username)
+    if not User:
+        raise UserNotFoundError("User nicht mehr drin")
+
