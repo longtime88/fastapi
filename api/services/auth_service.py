@@ -57,4 +57,5 @@ def delete_user(db: Session, user_id: int) -> User:
     user = user_repository.get_by_username(db,username)
     if not User:
         raise UserNotFoundError("User nicht mehr drin")
+    
 
